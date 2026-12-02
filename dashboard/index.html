@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An offline research terminal for DeFi token launch scenarios.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Token Launch Radar · Basis Research</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Basis<span class="brand-sub">RESEARCH TERMINAL</span></span></div>
+      <nav class="top-nav" aria-label="Research views">
+        <button type="button" data-view="board" aria-current="page">Launch board</button>
+        <button type="button" data-view="evidence">Model evidence</button>
+      </nav>
+      <div class="snapshot"><span class="seal"></span><span>SEALED SNAPSHOT</span><time id="snapshot-date">—</time></div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section id="board-view">
+      <div class="overview">
+        <div class="intro">
+          <p class="eyebrow">DEFI MARKET INTELLIGENCE</p>
+          <h1>Token launch radar<span>.</span></h1>
+          <p class="lede">Price the launch scenario. Trace the evidence.<br class="wide-only"> Find a practical route into the protocol.</p>
+          <div class="summary" aria-label="Board overview">
+            <div><strong id="metric-ranked">—</strong><span>Protocols ranked</span></div>
+            <div><strong id="metric-watch">—</strong><span>Watchlist coverage</span></div>
+            <div><strong id="metric-peers">—</strong><span>Priced comparables</span></div>
+          </div>
+        </div>
+        <figure class="market-chart">
+          <figcaption><span class="chart-heading">VALUE DISTRIBUTION</span><span class="chart-unit">USD · LOG SCALE</span></figcaption>
+          <div class="chart-top"><strong id="distribution-peak">—</strong><span id="distribution-name"></span></div>
+          <canvas id="distribution" width="640" height="128" role="img" aria-label="Ranked estimates, plotted on a logarithmic scale"></canvas>
+          <div class="chart-foot"><span>RANK 01</span><span class="chart-key">WATCHLIST</span><span id="distribution-last">LAST RANK</span></div>
+        </figure>
+      </div>
+
+      <section class="workspace" aria-labelledby="table-title">
+        <div class="section-title">
+          <div><p class="eyebrow">PROTOCOL SCREENER</p><h2 id="table-title">Launch candidates</h2></div>
+          <p class="ranking-caption" id="ranking-caption">Expected value = conditional cap × token signal</p>
+        </div>
+        <div class="filters" aria-label="Protocol filters">
+          <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search protocols</span><input id="search" type="search" placeholder="Find a protocol…" autocomplete="off"></label>
+          <label class="select-label"><span class="sr-only">Universe</span><select id="universe"><option value="all">All candidates</option><option value="watchlist">Watchlist</option><option value="early">Outside watchlist</option><option value="recorded">Token recorded</option></select></label>
+          <label class="select-label"><span class="sr-only">Category</span><select id="category"><option value="">All sectors</option></select></label>
+          <label class="select-label"><span class="sr-only">Chain</span><select id="chain"><option value="">All chains</option></select></label>
+          <label class="toggle"><input id="positive-growth" type="checkbox"><span>Positive 7D</span></label>
+          <label class="toggle" id="route-filter"><input id="public-route" type="checkbox"><span>Public route</span></label>
+          <button class="text-button" type="button" id="clear-filters" hidden>Clear filters</button>
+        </div>
+        <div class="filter-summary"><span id="result-count" role="status">Loading snapshot…</span><span id="cohort-tag">NO TOKEN RECORDED</span></div>
+        <div class="table-viewport">
+          <table id="protocol-table">
+            <caption class="sr-only">Protocols and token valuation estimates</caption>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden></div>
+        </div>
+        <footer class="table-foot">
+          <span>Source · DefiLlama sealed snapshot</span>
+          <button type="button" class="text-button" data-view="evidence">Read the model evidence</button>
+        </footer>
+      </section>
+    </section>
+
+    <section id="evidence-view" hidden>
+      <div class="evidence-intro">
+        <p class="eyebrow">VALIDATION &amp; DATA LINEAGE</p>
+        <h1>Model evidence<span>.</span></h1>
+        <p class="lede">Held-out tests measure prediction on other protocols in the sealed snapshot. They do not observe future launches.</p>
+      </div>
+      <div id="evidence-body"></div>
+    </section>
+    <noscript>The research terminal requires JavaScript to read the generated offline dataset.</noscript>
+  </main>
+
+  <dialog id="detail-sheet" aria-labelledby="detail-title">
+    <div class="sheet-frame">
+      <div class="sheet-toolbar"><span id="detail-label" class="eyebrow">PROTOCOL RESEARCH</span><button type="button" id="close-detail" aria-label="Close protocol detail">×</button></div>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
